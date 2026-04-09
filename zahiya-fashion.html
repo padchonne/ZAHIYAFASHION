@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZAHIYA Fashion – Elegance in Every Stitch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #c5a059;
+      --gold-light: #d4af37;
+      --beige: #faf9f6;
+      --beige2: #f5f5dc;
+      --black: #0a0a0a;
+      --gray: #6b6b6b;
+      --white: #ffffff;
+      --green: #22c55e;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background: var(--beige);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--beige); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    /* ── NAVBAR ── */
+    #navbar {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 40px;
+      background: transparent;
+      transition: background 0.4s, padding 0.3s, box-shadow 0.3s;
+    }
+    #navbar.scrolled {
+      background: rgba(250,249,246,0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+      padding: 10px 40px;
+    }
+    .nav-logo svg { width: 60px; height: 60px; transition: width 0.3s, height 0.3s; }
+    #navbar.scrolled .nav-logo svg { width: 48px; height: 48px; }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.15em;
+      color: var(--black); text-decoration: none;
+      position: relative; padding-bottom: 2px;
+      transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 1px; background: var(--gold);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a.active { color: var(--gold); }
+    .nav-links a.active::after { width: 100%; }
+    .nav-icons { display: flex; gap: 16px; align-items: center; }
+    .nav-icons button {
+      background: none; border: none; cursor: pointer;
+      color: var(--black); padding: 6px;
+      transition: color 0.3s;
+    }
+    .nav-icons button:hover { color: var(--gold); }
+    .cart-btn { position: relative; }
+    .cart-dot {
+      position: absolute; top: 6px; right: 6px;
+      width: 7px; height: 7px;
+      background: var(--gold); border-radius: 50%;
+    }
+    .hamburger {
+      display: none; background: none; border: none;
+      cursor: pointer; color: var(--black); padding: 4px;
+    }
+
+    /* ── PAGES ── */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; height: 90vh; min-height: 600px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1589465885857-44edb59bbff2?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;
+      transform: scale(1.05);
+      animation: heroZoom 1.5s ease-out forwards;
+    }
+    @keyframes heroZoom { to { transform: scale(1); } }
+    .hero-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.3); }
+    .hero-content {
+      position: relative; z-index: 2; text-align: center;
+      padding: 0 20px; max-width: 900px;
+    }
+    .hero-tag {
+      display: block; font-family: 'Cormorant Garamond', serif;
+      font-size: 12px; font-weight: 500;
+      color: var(--gold-light); letter-spacing: 0.3em;
+      text-transform: uppercase; margin-bottom: 20px;
+      opacity: 0; animation: fadeUp 0.8s ease 0.3s forwards;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(48px, 8vw, 96px); font-weight: 400;
+      color: white; line-height: 1.05; margin-bottom: 24px;
+      opacity: 0; animation: fadeUp 0.8s ease 0.5s forwards;
+    }
+    .hero-sub {
+      font-size: clamp(15px, 2vw, 19px); font-weight: 300;
+      color: rgba(255,255,255,0.85); margin-bottom: 40px; max-width: 580px; margin-left: auto; margin-right: auto;
+      opacity: 0; animation: fadeUp 0.8s ease 0.7s forwards;
+    }
+    .hero-cta {
+      opacity: 0; animation: fadeUp 0.8s ease 0.9s forwards;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 16px 36px;
+      background: white; color: var(--black);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 12px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.18em;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: background 0.3s, color 0.3s;
+    }
+    .btn-primary:hover { background: var(--gold); color: white; }
+    .btn-primary svg { transition: transform 0.3s; }
+    .btn-primary:hover svg { transform: translateX(4px); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 96px 0; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+    .section-header { text-align: center; margin-bottom: 64px; }
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4vw, 46px); font-weight: 400;
+      margin-bottom: 16px;
+    }
+    .gold-line { width: 64px; height: 1px; background: var(--gold); margin: 0 auto; }
+
+    /* ── CATEGORIES ── */
+    .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .cat-card {
+      position: relative; height: 520px;
+      overflow: hidden; cursor: pointer;
+    }
+    .cat-card img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+    .cat-card:hover img { transform: scale(1.05); }
+    .cat-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.15) 60%, transparent 100%);
+    }
+    .cat-card-body {
+      position: absolute; bottom: 0; left: 0; width: 100%;
+      padding: 32px; transform: translateY(10px);
+      transition: transform 0.4s;
+    }
+    .cat-card:hover .cat-card-body { transform: translateY(0); }
+    .cat-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px; color: white; margin-bottom: 10px;
+    }
+    .cat-card a {
+      display: flex; align-items: center; gap: 8px;
+      color: var(--gold-light); font-size: 11px;
+      text-transform: uppercase; letter-spacing: 0.2em;
+      text-decoration: none; font-weight: 500;
+      opacity: 0; transition: opacity 0.4s 0.1s;
+    }
+    .cat-card:hover a { opacity: 1; }
+
+    /* ── PRODUCTS ── */
+    .products-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 48px;
+    }
+    .products-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4vw, 42px); font-weight: 400;
+    }
+    .products-header .view-all {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em;
+      font-weight: 600; color: var(--black); text-decoration: none;
+      transition: color 0.3s; cursor: pointer; border: none; background: none;
+    }
+    .products-header .view-all:hover { color: var(--gold); }
+    .product-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 24px 24px;
+    }
+    .product-card { cursor: pointer; }
+    .product-img-wrap {
+      position: relative; aspect-ratio: 3/4;
+      overflow: hidden; background: #f0ede8; margin-bottom: 16px;
+    }
+    .product-img-wrap img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; transition: opacity 0.5s;
+    }
+    .product-img-wrap .hover-img { opacity: 0; }
+    .product-card:hover .product-img-wrap .main-img { opacity: 0; }
+    .product-card:hover .product-img-wrap .hover-img { opacity: 1; }
+    .product-badge {
+      position: absolute; top: 14px; left: 14px;
+      background: white; color: var(--black);
+      font-size: 9px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.12em;
+      padding: 4px 8px;
+    }
+    .product-quick {
+      position: absolute; bottom: 0; left: 0; width: 100%;
+      padding: 16px;
+      transform: translateY(100%); transition: transform 0.3s;
+    }
+    .product-card:hover .product-quick { transform: translateY(0); }
+    .product-quick button {
+      width: 100%; background: rgba(10,10,10,0.9);
+      backdrop-filter: blur(4px);
+      color: white; border: none; cursor: pointer;
+      padding: 12px; font-family: 'Cormorant Garamond', serif;
+      font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.18em;
+      transition: background 0.3s;
+    }
+    .product-quick button:hover { background: var(--gold); }
+    .product-cat {
+      font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em;
+      color: var(--gray); margin-bottom: 4px;
+    }
+    .product-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px; margin-bottom: 8px;
+      transition: color 0.3s; white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis;
+    }
+    .product-card:hover .product-name { color: var(--gold); }
+    .product-price { font-size: 15px; font-weight: 500; }
+
+    /* ── PROMO BAND ── */
+    .promo-band {
+      position: relative; padding: 96px 0;
+      background: var(--black); overflow: hidden;
+    }
+    .promo-bg {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1605763240000-7e93b172d754?q=80&w=2000&auto=format&fit=crop') center/cover;
+      opacity: 0.35;
+    }
+    .promo-content { position: relative; z-index: 2; text-align: center; max-width: 800px; margin: 0 auto; padding: 0 40px; }
+    .promo-tag { display: block; color: var(--gold-light); font-size: 11px; text-transform: uppercase; letter-spacing: 0.3em; margin-bottom: 16px; }
+    .promo-content h2 { font-family: 'Playfair Display', serif; font-size: clamp(36px, 5vw, 64px); font-weight: 400; color: white; margin-bottom: 24px; }
+    .promo-content p { color: rgba(255,255,255,0.75); font-size: 17px; font-weight: 300; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .btn-outline {
+      display: inline-block; padding: 16px 36px;
+      border: 1px solid white; color: white;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 12px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.18em;
+      text-decoration: none; cursor: pointer; background: none;
+      transition: background 0.3s, color 0.3s;
+    }
+    .btn-outline:hover { background: white; color: var(--black); }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background: white; }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .testimonial-card { background: var(--beige); padding: 40px; text-align: center; }
+    .stars { display: flex; justify-content: center; gap: 4px; margin-bottom: 24px; color: var(--gold); }
+    .testimonial-card p { font-style: italic; color: var(--gray); line-height: 1.8; margin-bottom: 20px; font-size: 16px; }
+    .testimonial-card strong { font-family: 'Playfair Display', serif; font-size: 15px; }
+
+    /* ── INSTAGRAM ── */
+    .insta-section { background: var(--beige); padding: 64px 0; }
+    .insta-header { text-align: center; margin-bottom: 40px; }
+    .insta-header h2 { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 400; }
+    .insta-header p { font-size: 13px; color: var(--gray); margin-top: 4px; }
+    .insta-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+    .insta-item {
+      position: relative; aspect-ratio: 1;
+      overflow: hidden; cursor: pointer;
+    }
+    .insta-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .insta-item:hover img { transform: scale(1.1); }
+    .insta-overlay {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.4);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .insta-item:hover .insta-overlay { opacity: 1; }
+    .insta-overlay svg { color: white; width: 24px; height: 24px; }
+
+    /* ── SHOP PAGE ── */
+    .shop-header { text-align: center; padding: 60px 0 40px; }
+    .shop-header h1 { font-family: 'Playfair Display', serif; font-size: clamp(36px,5vw,56px); font-weight: 400; margin-bottom: 12px; }
+    .shop-header p { color: var(--gray); max-width: 500px; margin: 0 auto; font-size: 16px; }
+    .shop-filters {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid #e0ddd7; padding-bottom: 24px; margin-bottom: 48px;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .filter-cats { display: flex; gap: 10px; flex-wrap: wrap; }
+    .filter-btn {
+      padding: 8px 20px; font-size: 11px; text-transform: uppercase;
+      letter-spacing: 0.15em; font-weight: 600; cursor: pointer;
+      border: none; transition: background 0.2s, color 0.2s;
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .filter-btn.active { background: var(--black); color: white; }
+    .filter-btn:not(.active) { background: #f0ede8; color: var(--gray); }
+    .filter-btn:not(.active):hover { background: #e5e0d8; }
+    .shop-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px 24px; padding-bottom: 80px; }
+
+    /* ── PRODUCT DETAIL PAGE ── */
+    .product-detail { padding: 40px 0 80px; }
+    .breadcrumbs { display: flex; align-items: center; gap: 8px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--gray); margin-bottom: 40px; }
+    .breadcrumbs a { color: var(--gray); text-decoration: none; transition: color 0.3s; cursor: pointer; }
+    .breadcrumbs a:hover { color: var(--black); }
+    .breadcrumbs span { color: var(--black); }
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+    .gallery { display: flex; gap: 16px; }
+    .gallery-thumbs { display: flex; flex-direction: column; gap: 12px; }
+    .gallery-thumb {
+      width: 80px; aspect-ratio: 3/4; overflow: hidden;
+      border: 2px solid transparent; cursor: pointer;
+      transition: border-color 0.3s; flex-shrink: 0;
+    }
+    .gallery-thumb.active { border-color: var(--gold); }
+    .gallery-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .gallery-main {
+      flex: 1; aspect-ratio: 3/4; overflow: hidden;
+      background: #f0ede8; cursor: zoom-in;
+    }
+    .gallery-main img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.4s, transform 0.6s; }
+    .gallery-main:hover img { transform: scale(1.04); }
+    .detail-info { padding-top: 24px; }
+    .detail-cat { font-size: 12px; color: var(--gold); text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 10px; font-weight: 600; }
+    .detail-name { font-family: 'Playfair Display', serif; font-size: clamp(26px, 3vw, 38px); font-weight: 400; margin-bottom: 16px; line-height: 1.2; }
+    .detail-price { font-size: 24px; font-weight: 500; margin-bottom: 28px; }
+    .detail-desc { color: var(--gray); line-height: 1.8; font-size: 16px; margin-bottom: 32px; }
+    .size-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .size-label span { font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; font-weight: 600; }
+    .size-label button { font-size: 11px; color: var(--gray); text-decoration: underline; background: none; border: none; cursor: pointer; }
+    .sizes { display: flex; gap: 10px; margin-bottom: 32px; }
+    .size-btn {
+      width: 48px; height: 48px; border: 1px solid #d0cdc7;
+      background: none; cursor: pointer; font-size: 13px;
+      transition: border-color 0.2s, background 0.2s, color 0.2s;
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .size-btn.active { border-color: var(--black); background: var(--black); color: white; }
+    .size-btn:not(.active):hover { border-color: var(--black); }
+    .action-btns { display: flex; flex-direction: column; gap: 14px; margin-bottom: 32px; }
+    .btn-cart {
+      width: 100%; padding: 16px; background: var(--black); color: white;
+      border: none; cursor: pointer; display: flex; align-items: center;
+      justify-content: center; gap: 10px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 12px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.18em;
+      transition: background 0.3s;
+    }
+    .btn-cart:hover { background: #333; }
+    .btn-wa {
+      width: 100%; padding: 16px; background: #22c55e; color: white;
+      border: none; cursor: pointer; display: flex; align-items: center;
+      justify-content: center; gap: 10px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 12px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.18em;
+      text-decoration: none; transition: background 0.3s;
+    }
+    .btn-wa:hover { background: #16a34a; }
+    .detail-accordions { border-top: 1px solid #e0ddd7; }
+    .accordion-item { border-bottom: 1px solid #e0ddd7; }
+    .accordion-toggle {
+      width: 100%; display: flex; justify-content: space-between;
+      align-items: center; padding: 18px 0; background: none; border: none;
+      cursor: pointer; font-family: 'Cormorant Garamond', serif;
+      font-size: 12px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.15em; color: var(--black);
+      transition: color 0.3s;
+    }
+    .accordion-toggle:hover { color: var(--gold); }
+    .wishlist-share { display: flex; gap: 24px; margin-top: 32px; padding-top: 24px; border-top: 1px solid #e0ddd7; }
+    .wishlist-share button {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 12px; color: var(--gray); background: none; border: none;
+      cursor: pointer; transition: color 0.3s;
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .wishlist-share button:hover { color: var(--black); }
+
+    /* ── ABOUT PAGE ── */
+    .about-hero {
+      position: relative; height: 60vh; min-height: 400px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .about-hero-bg {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1584273143981-41c073dfe8f8?q=80&w=2000&auto=format&fit=crop') center/cover;
+    }
+    .about-hero-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.45); }
+    .about-hero-content { position: relative; z-index: 2; text-align: center; }
+    .about-hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(40px, 6vw, 72px); color: white;
+      font-weight: 400; margin-bottom: 20px;
+    }
+    .gold-line-center { width: 64px; height: 1px; background: var(--gold-light); margin: 0 auto; }
+    .about-split { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; padding: 96px 0; }
+    .about-text .tag { color: var(--gold); font-size: 11px; text-transform: uppercase; letter-spacing: 0.3em; font-weight: 600; display: block; margin-bottom: 16px; }
+    .about-text h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px,3vw,40px); font-weight: 400; margin-bottom: 24px; line-height: 1.2; }
+    .about-text p { color: var(--gray); line-height: 1.9; font-size: 16px; margin-bottom: 16px; }
+    .about-img-wrap { position: relative; aspect-ratio: 4/5; overflow: hidden; }
+    .about-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .about-img-deco { position: absolute; bottom: -32px; left: -32px; width: 192px; height: 192px; background: var(--beige2); z-index: -1; }
+    .philosophy { background: var(--beige); padding: 96px 0; }
+    .philosophy h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px,4vw,42px); font-weight: 400; text-align: center; margin-bottom: 64px; }
+    .philosophy-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .philosophy-card { background: white; padding: 48px 40px; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,0.04); transition: box-shadow 0.3s; }
+    .philosophy-card:hover { box-shadow: 0 6px 28px rgba(0,0,0,0.09); }
+    .phil-num { width: 52px; height: 52px; background: var(--black); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 22px; margin: 0 auto 24px; }
+    .philosophy-card h3 { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 400; margin-bottom: 14px; }
+    .philosophy-card p { color: var(--gray); font-size: 15px; line-height: 1.7; }
+
+    /* ── CONTACT PAGE ── */
+    .contact-page { padding: 60px 0 80px; }
+    .contact-header { text-align: center; margin-bottom: 64px; }
+    .contact-header h1 { font-family: 'Playfair Display', serif; font-size: clamp(36px,5vw,56px); font-weight: 400; margin-bottom: 14px; }
+    .contact-header p { color: var(--gray); font-size: 16px; max-width: 520px; margin: 0 auto; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+    .contact-form-wrap { background: var(--beige); padding: 48px; }
+    .contact-form-wrap h2 { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 400; margin-bottom: 36px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+    .form-group { margin-bottom: 24px; }
+    .form-group label { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--gray); margin-bottom: 8px; font-weight: 600; }
+    .form-group input, .form-group textarea {
+      width: 100%; background: transparent; border: none;
+      border-bottom: 1px solid #c8c4bc; padding: 10px 0;
+      font-family: 'Cormorant Garamond', serif; font-size: 16px;
+      color: var(--black); outline: none; transition: border-color 0.3s;
+    }
+    .form-group input:focus, .form-group textarea:focus { border-bottom-color: var(--black); }
+    .form-group textarea { resize: none; }
+    .btn-send {
+      background: var(--black); color: white; border: none; cursor: pointer;
+      padding: 16px 36px; font-family: 'Cormorant Garamond', serif;
+      font-size: 12px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.18em;
+      transition: background 0.3s;
+    }
+    .btn-send:hover { background: #333; }
+    .contact-info h2 { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 400; margin-bottom: 36px; }
+    .contact-info-list { display: flex; flex-direction: column; gap: 28px; margin-bottom: 40px; }
+    .contact-info-item { display: flex; gap: 16px; align-items: flex-start; }
+    .contact-info-icon { width: 42px; height: 42px; background: var(--beige2); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); flex-shrink: 0; }
+    .contact-info-text h3 { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+    .contact-info-text p { color: var(--gray); font-size: 14px; line-height: 1.6; }
+    .wa-box { background: #f0fdf4; border: 1px solid #bbf7d0; padding: 32px; margin-bottom: 28px; }
+    .wa-box h3 { font-family: 'Playfair Display', serif; font-size: 20px; color: #14532d; margin-bottom: 8px; }
+    .wa-box p { color: #166534; font-size: 14px; margin-bottom: 20px; }
+    .btn-wa-round {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #22c55e; color: white; text-decoration: none;
+      padding: 12px 24px; border-radius: 50px; font-size: 13px;
+      font-weight: 600; transition: background 0.3s;
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .btn-wa-round:hover { background: #16a34a; }
+    .map-placeholder { height: 180px; overflow: hidden; position: relative; cursor: pointer; }
+    .map-placeholder img { width: 100%; height: 100%; object-fit: cover; opacity: 0.6; transition: transform 0.5s; }
+    .map-placeholder:hover img { transform: scale(1.04); }
+    .map-label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    .map-label span { background: var(--black); color: white; padding: 8px 20px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.2em; font-weight: 600; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--black); color: white; padding: 72px 0 36px; }
+    .footer-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 56px; }
+    .footer-brand p { color: #9a9a9a; font-size: 14px; line-height: 1.8; margin: 20px 0 24px; }
+    .footer-socials { display: flex; gap: 16px; }
+    .footer-socials a { color: #9a9a9a; transition: color 0.3s; }
+    .footer-socials a:hover { color: var(--gold); }
+    .footer-col h3 { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 24px; color: white; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .footer-col li a, .footer-col li button {
+      color: #9a9a9a; text-decoration: none; font-size: 14px;
+      transition: color 0.3s; background: none; border: none; cursor: pointer;
+      font-family: 'Cormorant Garamond', serif; text-align: left;
+    }
+    .footer-col li a:hover, .footer-col li button:hover { color: white; }
+    .footer-col-contact li { display: flex; align-items: flex-start; gap: 12px; }
+    .footer-col-contact svg { color: var(--gold); flex-shrink: 0; margin-top: 1px; }
+    .footer-bottom { border-top: 1px solid #222; padding-top: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-bottom p { color: #555; font-size: 12px; }
+    .footer-bottom-links { display: flex; gap: 20px; }
+    .footer-bottom-links a { color: #555; text-decoration: none; font-size: 12px; transition: color 0.3s; }
+    .footer-bottom-links a:hover { color: white; }
+
+    /* ── WHATSAPP FLOAT ── */
+    #wa-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 200;
+      width: 58px; height: 58px; background: #22c55e;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(34,197,94,0.4); cursor: pointer;
+      text-decoration: none; color: white;
+      transform: translateY(80px); opacity: 0;
+      transition: transform 0.5s 1s, opacity 0.5s 1s, background 0.3s;
+    }
+    #wa-float.show { transform: translateY(0); opacity: 1; }
+    #wa-float:hover { background: #16a34a; }
+    #wa-float::before {
+      content: ''; position: absolute; inset: 0;
+      border-radius: 50%; background: #4ade80;
+      animation: ping 2s ease-in-out infinite;
+    }
+    @keyframes ping { 0%, 100% { transform: scale(1); opacity: 0.3; } 50% { transform: scale(1.4); opacity: 0; } }
+
+    /* ── MOBILE ── */
+    #mobile-menu {
+      position: fixed; inset: 0; z-index: 300;
+      display: none;
+    }
+    #mobile-menu.open { display: block; }
+    .mobile-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.5); }
+    .mobile-drawer {
+      position: absolute; top: 0; left: 0; bottom: 0; width: 75%; max-width: 320px;
+      background: white; display: flex; flex-direction: column;
+      transform: translateX(-100%); transition: transform 0.3s;
+      padding: 24px;
+    }
+    #mobile-menu.open .mobile-drawer { transform: translateX(0); }
+    .mobile-drawer-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; padding-bottom: 20px; border-bottom: 1px solid #f0ede8; }
+    .mobile-drawer-top button { background: none; border: none; cursor: pointer; color: var(--gray); }
+    .mobile-nav { display: flex; flex-direction: column; gap: 24px; }
+    .mobile-nav a {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px; font-weight: 400;
+      color: var(--black); text-decoration: none;
+      text-transform: capitalize; transition: color 0.3s;
+      cursor: pointer;
+    }
+    .mobile-nav a:hover { color: var(--gold); }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    @media (max-width: 1024px) {
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .product-grid, .shop-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+      .detail-grid { grid-template-columns: 1fr; gap: 40px; }
+    }
+    @media (max-width: 768px) {
+      #navbar { padding: 14px 20px; }
+      .container { padding: 0 20px; }
+      .nav-links, .nav-icons { display: none; }
+      .hamburger { display: block; }
+      .cat-grid, .product-grid, .shop-grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .philosophy-grid { grid-template-columns: 1fr; }
+      .insta-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .about-split { grid-template-columns: 1fr; gap: 40px; }
+      .gallery { flex-direction: column-reverse; }
+      .gallery-thumbs { flex-direction: row; overflow-x: auto; }
+      .gallery-thumb { width: 64px; }
+      section { padding: 60px 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header id="navbar">
+  <button class="hamburger" onclick="openMobile()" aria-label="Menu">
+    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <nav class="nav-links">
+    <li><a href="#" onclick="showPage('home')" class="active" id="nav-home">Home</a></li>
+    <li><a href="#" onclick="showPage('shop')" id="nav-shop">Shop</a></li>
+    <li><a href="#" onclick="showPage('about')" id="nav-about">About</a></li>
+    <li><a href="#" onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+  </nav>
+  <div class="nav-logo" onclick="showPage('home')" style="cursor:pointer">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="100" fill="#0a0a0a"/>
+      <g stroke="#c5a059" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 100 50 C 120 50, 125 70, 110 85 C 95 100, 40 115, 40 120 C 40 125, 45 130, 50 130 L 150 130 C 155 130, 160 125, 160 120 L 135 95" stroke-width="8"/>
+        <path d="M 115 65 C 130 80, 120 100, 100 110" stroke-width="4"/>
+        <path d="M 122 75 C 135 90, 125 105, 110 115" stroke-width="2"/>
+      </g>
+      <g fill="#c5a059">
+        <path d="M 140 70 Q 145 70 145 65 Q 145 70 150 70 Q 145 70 145 75 Q 145 70 140 70 Z"/>
+        <path d="M 135 80 Q 138 80 138 77 Q 138 80 141 80 Q 138 80 138 83 Q 138 80 135 80 Z"/>
+      </g>
+      <text x="100" y="155" font-family="Inter, sans-serif" font-weight="800" font-size="16" fill="#c5a059" text-anchor="middle" letter-spacing="1">ZAHIYA FASHION</text>
+      <text x="100" y="175" font-family="Inter, sans-serif" font-weight="300" font-size="12" fill="#e5e5e5" text-anchor="middle" letter-spacing="3">Ladies &amp; Kids</text>
+    </svg>
+  </div>
+  <div class="nav-icons">
+    <button aria-label="Search">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    </button>
+    <button class="cart-btn" aria-label="Bag">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-dot"></span>
+    </button>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu">
+  <div class="mobile-overlay" onclick="closeMobile()"></div>
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-top">
+      <svg viewBox="0 0 200 200" width="48" height="48"><circle cx="100" cy="100" r="100" fill="#0a0a0a"/><g stroke="#c5a059" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M 100 50 C 120 50, 125 70, 110 85 C 95 100, 40 115, 40 120 C 40 125, 45 130, 50 130 L 150 130 C 155 130, 160 125, 160 120 L 135 95" stroke-width="8"/></g><text x="100" y="155" font-family="Inter" font-weight="800" font-size="16" fill="#c5a059" text-anchor="middle">ZAHIYA</text></svg>
+      <button onclick="closeMobile()">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-nav">
+      <a onclick="showPage('home');closeMobile()">Home</a>
+      <a onclick="showPage('shop');closeMobile()">Shop</a>
+      <a onclick="showPage('about');closeMobile()">About</a>
+      <a onclick="showPage('contact');closeMobile()">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<!-- ══════════ HOME PAGE ══════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero" style="padding:0">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-tag">New Arrival 2026</span>
+      <h1 class="hero-title">Elegance in<br>Every Stitch</h1>
+      <p class="hero-sub">Discover our premium collection of modest wear and abayas, designed for the modern woman.</p>
+      <div class="hero-cta">
+        <a class="btn-primary" href="#" onclick="showPage('shop')">
+          Shop Collection
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CURATED COLLECTIONS -->
+  <section style="background:white">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Curated Collections</h2>
+        <div class="gold-line"></div>
+      </div>
+      <div class="cat-grid">
+        <div class="cat-card reveal">
+          <img src="https://images.unsplash.com/photo-1621092892558-867138374d81?q=80&w=800&auto=format&fit=crop" alt="Premium Abayas"/>
+          <div class="cat-card-overlay"></div>
+          <div class="cat-card-body">
+            <h3>Premium Abayas</h3>
+            <a href="#" onclick="showPage('shop')">Explore <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+        <div class="cat-card reveal reveal-delay-1">
+          <img src="https://images.unsplash.com/photo-1596455607563-ad6193f76b17?q=80&w=800&auto=format&fit=crop" alt="Modest Sets"/>
+          <div class="cat-card-overlay"></div>
+          <div class="cat-card-body">
+            <h3>Modest Sets</h3>
+            <a href="#" onclick="showPage('shop')">Explore <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+        <div class="cat-card reveal reveal-delay-2">
+          <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=800&auto=format&fit=crop" alt="Evening Elegance"/>
+          <div class="cat-card-overlay"></div>
+          <div class="cat-card-body">
+            <h3>Evening Elegance</h3>
+            <a href="#" onclick="showPage('shop')">Explore <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRENDING -->
+  <section style="background:var(--beige)">
+    <div class="container">
+      <div class="products-header reveal">
+        <div>
+          <h2>Trending Now</h2>
+          <div class="gold-line" style="margin:14px 0 0"></div>
+        </div>
+        <button class="view-all" onclick="showPage('shop')">
+          View All <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="product-grid" id="trending-grid"></div>
+    </div>
+  </section>
+
+  <!-- PROMO -->
+  <div class="promo-band">
+    <div class="promo-bg"></div>
+    <div class="promo-content reveal">
+      <span class="promo-tag">Limited Time Offer</span>
+      <h2>Ramadan Exclusive</h2>
+      <p>Enjoy complimentary worldwide shipping and a special gift with every order from our new Zahiya Premium Collection.</p>
+      <a class="btn-outline" href="#" onclick="showPage('shop')">Discover More</a>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Client Testimonials</h2>
+        <div class="gold-line"></div>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <p>"The quality of the Midnight Abaya is unmatched. It flows beautifully and the embroidery is so delicate. Truly a luxury piece."</p>
+          <strong>Aisha M.</strong>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-1">
+          <div class="stars">★★★★★</div>
+          <p>"I ordered the Desert Rose set for an event and received so many compliments. The fabric feels incredibly premium."</p>
+          <strong>Fatima R.</strong>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-2">
+          <div class="stars">★★★★★</div>
+          <p>"Zahiya Fashion has become my go-to for elegant modest wear. Their customer service via WhatsApp was also exceptional."</p>
+          <strong>Sarah K.</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM -->
+  <div class="insta-section">
+    <div class="insta-header reveal">
+      <h2>@ZahiyaFashion</h2>
+      <p>Follow us on Instagram</p>
+    </div>
+    <div class="insta-grid">
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1589465885857-44edb59bbff2?q=80&w=400&auto=format&fit=crop" alt=""/><div class="insta-overlay"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div></div>
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1596455607563-ad6193f76b17?q=80&w=400&auto=format&fit=crop" alt=""/><div class="insta-overlay"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div></div>
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1605763240000-7e93b172d754?q=80&w=400&auto=format&fit=crop" alt=""/><div class="insta-overlay"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div></div>
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1621092892558-867138374d81?q=80&w=400&auto=format&fit=crop" alt=""/><div class="insta-overlay"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div></div>
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1615233500055-b71008643806?q=80&w=400&auto=format&fit=crop" alt=""/><div class="insta-overlay"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div></div>
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=400&auto=format&fit=crop" alt=""/><div class="insta-overlay"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SHOP PAGE ══════════ -->
+<div class="page" id="page-shop">
+  <div class="container">
+    <div class="shop-header">
+      <h1>The Collection</h1>
+      <p>Explore our meticulously crafted pieces, designed to bring elegance and modesty to your everyday wardrobe.</p>
+    </div>
+    <div class="shop-filters">
+      <div class="filter-cats">
+        <button class="filter-btn active" onclick="filterShop('All', this)">All</button>
+        <button class="filter-btn" onclick="filterShop('Abayas', this)">Abayas</button>
+        <button class="filter-btn" onclick="filterShop('Modest Wear', this)">Modest Wear</button>
+        <button class="filter-btn" onclick="filterShop('Elegant Fashion', this)">Elegant Fashion</button>
+      </div>
+      <div style="display:flex;gap:20px;align-items:center">
+        <button style="display:flex;align-items:center;gap:6px;font-size:11px;text-transform:uppercase;letter-spacing:.15em;font-weight:600;background:none;border:none;cursor:pointer;font-family:'Cormorant Garamond',serif;">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg> Filter
+        </button>
+        <button style="display:flex;align-items:center;gap:6px;font-size:11px;text-transform:uppercase;letter-spacing:.15em;font-weight:600;background:none;border:none;cursor:pointer;font-family:'Cormorant Garamond',serif;">
+          Sort By <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="shop-grid" id="shop-grid"></div>
+  </div>
+</div>
+
+<!-- ══════════ PRODUCT DETAIL ══════════ -->
+<div class="page" id="page-product">
+  <div class="container product-detail">
+    <div class="breadcrumbs">
+      <a onclick="showPage('home')">Home</a>
+      <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      <a onclick="showPage('shop')">Shop</a>
+      <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      <span id="detail-breadcrumb">Product</span>
+    </div>
+    <div class="detail-grid">
+      <div class="gallery">
+        <div class="gallery-thumbs" id="gallery-thumbs"></div>
+        <div class="gallery-main">
+          <img id="gallery-main-img" src="" alt=""/>
+        </div>
+      </div>
+      <div class="detail-info">
+        <p class="detail-cat" id="detail-cat"></p>
+        <h1 class="detail-name" id="detail-name"></h1>
+        <p class="detail-price" id="detail-price"></p>
+        <p class="detail-desc" id="detail-desc"></p>
+        <div class="size-label">
+          <span>Size</span>
+          <button>Size Guide</button>
+        </div>
+        <div class="sizes" id="size-btns"></div>
+        <div class="action-btns">
+          <button class="btn-cart">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            Add to Cart
+          </button>
+          <a class="btn-wa" id="wa-order-link" href="#" target="_blank" rel="noopener">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            Order via WhatsApp
+          </a>
+        </div>
+        <div class="detail-accordions">
+          <div class="accordion-item">
+            <button class="accordion-toggle">Fabric &amp; Care <span>+</span></button>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-toggle">Shipping &amp; Returns <span>+</span></button>
+          </div>
+        </div>
+        <div class="wishlist-share">
+          <button>
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            Add to Wishlist
+          </button>
+          <button>
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            Share
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ ABOUT PAGE ══════════ -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div class="about-hero-bg"></div>
+    <div class="about-hero-overlay"></div>
+    <div class="about-hero-content">
+      <h1>Our Story</h1>
+      <div class="gold-line-center"></div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="about-split">
+      <div class="about-text">
+        <span class="tag">The Beginning</span>
+        <h2>Redefining Modest Luxury</h2>
+        <p>Founded with a vision to blend contemporary fashion with timeless modesty, ZAHIYA Fashion emerged as a sanctuary for women seeking elegance without compromise.</p>
+        <p>Every piece in our collection is thoughtfully designed, meticulously crafted, and tailored to perfection. We believe that true luxury lies in the details — the drape of the fabric, the precision of the stitch, and the confidence it inspires in the wearer.</p>
+      </div>
+      <div class="about-img-wrap">
+        <img src="https://images.unsplash.com/photo-1550614000-4b95dd2458bf?q=80&w=800&auto=format&fit=crop" alt="Craftsmanship"/>
+        <div class="about-img-deco"></div>
+      </div>
+    </div>
+  </div>
+  <div class="philosophy">
+    <div class="container">
+      <h2>Our Philosophy</h2>
+      <div class="philosophy-grid">
+        <div class="philosophy-card reveal">
+          <div class="phil-num">1</div>
+          <h3>Elegance</h3>
+          <p>We design for the sophisticated woman who appreciates refined aesthetics and graceful silhouettes.</p>
+        </div>
+        <div class="philosophy-card reveal reveal-delay-1">
+          <div class="phil-num">2</div>
+          <h3>Quality</h3>
+          <p>Sourcing only the finest fabrics to ensure every garment not only looks luxurious but feels exceptional.</p>
+        </div>
+        <div class="philosophy-card reveal reveal-delay-2">
+          <div class="phil-num">3</div>
+          <h3>Modesty</h3>
+          <p>Celebrating beauty through modesty, offering designs that empower and respect personal values.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CONTACT PAGE ══════════ -->
+<div class="page" id="page-contact">
+  <div class="container contact-page">
+    <div class="contact-header">
+      <h1>Get in Touch</h1>
+      <p>We're here to assist you. Whether you have a question about our collections, sizing, or an existing order, our team is ready to help.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-form-wrap">
+        <h2>Send us a Message</h2>
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder=""/></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder=""/></div>
+        </div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder=""/></div>
+        <div class="form-group"><label>Message</label><textarea rows="4"></textarea></div>
+        <button class="btn-send">Send Message</button>
+      </div>
+      <div class="contact-info">
+        <h2>Contact Information</h2>
+        <div class="contact-info-list">
+          <div class="contact-info-item">
+            <div class="contact-info-icon">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="contact-info-text"><h3>Boutique Location</h3><p>123 Fashion Avenue, Dubai Design District<br>Dubai, UAE</p></div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.62 4.38 2 2 0 0 1 3.59 2.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div class="contact-info-text"><h3>Phone</h3><p>+91 88489 95170</p></div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="contact-info-text"><h3>Email</h3><p>hello@zahiyafashion.com</p></div>
+          </div>
+        </div>
+        <div class="wa-box">
+          <h3>Need immediate assistance?</h3>
+          <p>Our styling team is available on WhatsApp to help you with sizing, styling advice, and orders.</p>
+          <a class="btn-wa-round" href="https://wa.me/918848995170" target="_blank" rel="noopener">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            Chat with us
+          </a>
+        </div>
+        <div class="map-placeholder">
+          <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=800&auto=format&fit=crop" alt="Map"/>
+          <div class="map-label"><span>View on Google Maps</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <svg viewBox="0 0 200 200" width="80" height="80"><circle cx="100" cy="100" r="100" fill="#1a1a1a"/><g stroke="#c5a059" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M 100 50 C 120 50, 125 70, 110 85 C 95 100, 40 115, 40 120 C 40 125, 45 130, 50 130 L 150 130 C 155 130, 160 125, 160 120 L 135 95" stroke-width="8"/></g><text x="100" y="155" font-family="Inter" font-weight="800" font-size="14" fill="#c5a059" text-anchor="middle">ZAHIYA FASHION</text><text x="100" y="175" font-family="Inter" font-weight="300" font-size="11" fill="#e5e5e5" text-anchor="middle" letter-spacing="3">Ladies &amp; Kids</text></svg>
+        <p>Elegance in every stitch. We bring you premium modest fashion that empowers and inspires confidence.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Instagram"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" aria-label="Twitter"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><button onclick="showPage('shop')">Shop All</button></li>
+          <li><button onclick="filterShop('Abayas');showPage('shop')">Abayas</button></li>
+          <li><button onclick="filterShop('Modest Wear');showPage('shop')">Modest Wear</button></li>
+          <li><button onclick="showPage('about')">Our Story</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Customer Care</h3>
+        <ul>
+          <li><button onclick="showPage('contact')">Contact Us</button></li>
+          <li><a href="#">Shipping &amp; Returns</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-col-contact">
+        <h3>Get in Touch</h3>
+        <ul>
+          <li>
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span style="color:#9a9a9a;font-size:13px">123 Fashion Avenue, Dubai, UAE</span>
+          </li>
+          <li>
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.62 4.38 2 2 0 0 1 3.59 2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span style="color:#9a9a9a;font-size:13px">+91 88489 95170</span>
+          </li>
+          <li>
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span style="color:#9a9a9a;font-size:13px">hello@zahiyafashion.com</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="yr"></span> ZAHIYA Fashion. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a id="wa-float" href="https://wa.me/918848995170?text=Hello%20ZAHIYA%20Fashion!%20I%20would%20like%20to%20know%20more%20about%20your%20collection." target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg width="26" height="26" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+// ── DATA ──
+const products = [
+  { id:"1", name:"Zahiya Premium Collection - Midnight Abaya", price:129.99, category:"Abayas", image:"https://images.unsplash.com/photo-1589465885857-44edb59bbff2?q=80&w=800&auto=format&fit=crop", hoverImage:"https://images.unsplash.com/photo-1621092892558-867138374d81?q=80&w=800&auto=format&fit=crop", images:["https://images.unsplash.com/photo-1589465885857-44edb59bbff2?q=80&w=800&auto=format&fit=crop","https://images.unsplash.com/photo-1621092892558-867138374d81?q=80&w=800&auto=format&fit=crop","https://images.unsplash.com/photo-1596455607563-ad6193f76b17?q=80&w=800&auto=format&fit=crop"], description:"Experience the epitome of elegance with our Midnight Abaya from the Zahiya Premium Collection. Crafted with luxurious flowing fabric, it features subtle gold embroidery that catches the light beautifully.", isNew:true, isTrending:true },
+  { id:"2", name:"New Arrival 2026 - Desert Rose Modest Set", price:145.00, category:"Modest Wear", image:"https://images.unsplash.com/photo-1596455607563-ad6193f76b17?q=80&w=800&auto=format&fit=crop", hoverImage:"https://images.unsplash.com/photo-1605763240000-7e93b172d754?q=80&w=800&auto=format&fit=crop", images:["https://images.unsplash.com/photo-1596455607563-ad6193f76b17?q=80&w=800&auto=format&fit=crop","https://images.unsplash.com/photo-1605763240000-7e93b172d754?q=80&w=800&auto=format&fit=crop"], description:"A stunning two-piece modest set in a soft desert rose hue. Perfect for both daytime elegance and evening sophistication.", isNew:true },
+  { id:"3", name:"Zahiya Signature - Ivory Silk Kaftan", price:189.50, category:"Elegant Fashion", image:"https://images.unsplash.com/photo-1605763240000-7e93b172d754?q=80&w=800&auto=format&fit=crop", hoverImage:"https://images.unsplash.com/photo-1589465885857-44edb59bbff2?q=80&w=800&auto=format&fit=crop", images:["https://images.unsplash.com/photo-1605763240000-7e93b172d754?q=80&w=800&auto=format&fit=crop"], description:"Drape yourself in luxury with our Ivory Silk Kaftan. Designed for the modern woman who values both comfort and high-end style.", isTrending:true },
+  { id:"4", name:"Emerald Green Pleated Dress", price:115.00, category:"Modest Wear", image:"https://images.unsplash.com/photo-1615233500055-b71008643806?q=80&w=800&auto=format&fit=crop", hoverImage:"https://images.unsplash.com/photo-1589465885857-44edb59bbff2?q=80&w=800&auto=format&fit=crop", images:["https://images.unsplash.com/photo-1615233500055-b71008643806?q=80&w=800&auto=format&fit=crop"], description:"Rich emerald green pleated dress offering a flattering silhouette while maintaining modesty. A true statement piece." },
+  { id:"5", name:"Zahiya Premium Collection - Onyx Black Abaya", price:135.00, category:"Abayas", image:"https://images.unsplash.com/photo-1621092892558-867138374d81?q=80&w=800&auto=format&fit=crop", hoverImage:"https://images.unsplash.com/photo-1596455607563-ad6193f76b17?q=80&w=800&auto=format&fit=crop", images:["https://images.unsplash.com/photo-1621092892558-867138374d81?q=80&w=800&auto=format&fit=crop"], description:"The classic black abaya reimagined. Featuring premium crepe fabric and subtle detailing for an understated luxury look.", isTrending:true },
+  { id:"6", name:"New Arrival 2026 - Pearl Embellished Gown", price:210.00, category:"Elegant Fashion", image:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=800&auto=format&fit=crop", hoverImage:"https://images.unsplash.com/photo-1605763240000-7e93b172d754?q=80&w=800&auto=format&fit=crop", images:["https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=800&auto=format&fit=crop"], description:"Make an entrance with this breathtaking pearl-embellished gown. Designed for special occasions where elegance is paramount.", isNew:true },
+  { id:"7", name:"Zahiya Premium Collection - Sapphire Blue Tunic", price:95.00, category:"Modest Wear", image:"https://images.unsplash.com/photo-1584273143981-41c073dfe8f8?q=80&w=800&auto=format&fit=crop", hoverImage:"https://images.unsplash.com/photo-1615233500055-b71008643806?q=80&w=800&auto=format&fit=crop", images:["https://images.unsplash.com/photo-1584273143981-41c073dfe8f8?q=80&w=800&auto=format&fit=crop"], description:"A versatile sapphire blue tunic that pairs perfectly with wide-leg trousers for a chic, modest everyday look." },
+  { id:"8", name:"Golden Sand Flowing Abaya", price:155.00, category:"Abayas", image:"https://images.unsplash.com/photo-1550614000-4b95dd2458bf?q=80&w=800&auto=format&fit=crop", hoverImage:"https://images.unsplash.com/photo-1589465885857-44edb59bbff2?q=80&w=800&auto=format&fit=crop", images:["https://images.unsplash.com/photo-1550614000-4b95dd2458bf?q=80&w=800&auto=format&fit=crop"], description:"Inspired by the desert dunes, this golden sand abaya offers a relaxed yet incredibly sophisticated silhouette.", isTrending:true }
+];
+
+// ── PRODUCT CARD HTML ──
+function productCardHTML(p) {
+  return `<div class="product-card" onclick="showProduct('${p.id}')">
+    <div class="product-img-wrap">
+      <img class="main-img" src="${p.image}" alt="${p.name}" loading="lazy"/>
+      <img class="hover-img" src="${p.hoverImage}" alt="${p.name}" loading="lazy"/>
+      ${p.isNew ? '<span class="product-badge">New</span>' : ''}
+      <div class="product-quick"><button onclick="event.stopPropagation();showProduct('${p.id}')">Quick View</button></div>
+    </div>
+    <p class="product-cat">${p.category}</p>
+    <h3 class="product-name">${p.name}</h3>
+    <p class="product-price">$${p.price.toFixed(2)}</p>
+  </div>`;
+}
+
+// ── INIT GRIDS ──
+document.getElementById('trending-grid').innerHTML = products.filter(p=>p.isTrending).slice(0,4).map(productCardHTML).join('');
+document.getElementById('shop-grid').innerHTML = products.map(productCardHTML).join('');
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// ── NAVIGATION ──
+let currentPage = 'home';
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const navEl = document.getElementById('nav-' + page);
+  if (navEl) navEl.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  currentPage = page;
+  initReveal();
+}
+
+// ── SHOP FILTER ──
+let activeFilter = 'All';
+function filterShop(cat, btn) {
+  activeFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const filtered = cat === 'All' ? products : products.filter(p => p.category === cat);
+  document.getElementById('shop-grid').innerHTML = filtered.map(productCardHTML).join('');
+}
+
+// ── PRODUCT DETAIL ──
+let selectedSize = 'M';
+function showProduct(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('detail-breadcrumb').textContent = p.name.split(' - ')[0] || p.name;
+  document.getElementById('detail-cat').textContent = p.category;
+  document.getElementById('detail-name').textContent = p.name;
+  document.getElementById('detail-price').textContent = '$' + p.price.toFixed(2);
+  document.getElementById('detail-desc').textContent = p.description;
+  // Gallery
+  const mainImg = document.getElementById('gallery-main-img');
+  mainImg.src = p.images[0];
+  const thumbsEl = document.getElementById('gallery-thumbs');
+  thumbsEl.innerHTML = p.images.map((img, i) =>
+    `<div class="gallery-thumb ${i===0?'active':''}" onclick="setMainImg('${img}', this)">
+      <img src="${img}" alt="" loading="lazy"/>
+    </div>`
+  ).join('');
+  // Sizes
+  selectedSize = 'M';
+  const sizes = ['XS','S','M','L','XL'];
+  document.getElementById('size-btns').innerHTML = sizes.map(s =>
+    `<button class="size-btn ${s===selectedSize?'active':''}" onclick="selectSize('${s}', this)">${s}</button>`
+  ).join('');
+  // WA link
+  const msg = `Hello ZAHIYA! I would like to order: ${p.name} (Size: ${selectedSize}) - $${p.price}`;
+  document.getElementById('wa-order-link').href = `https://wa.me/918848995170?text=${encodeURIComponent(msg)}`;
+  showPage('product');
+}
+
+function setMainImg(src, el) {
+  document.getElementById('gallery-main-img').style.opacity = '0';
+  setTimeout(() => {
+    document.getElementById('gallery-main-img').src = src;
+    document.getElementById('gallery-main-img').style.opacity = '1';
+  }, 200);
+  document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function selectSize(size, el) {
+  selectedSize = size;
+  document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ── NAVBAR SCROLL ──
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// ── WA FLOAT ──
+setTimeout(() => document.getElementById('wa-float').classList.add('show'), 1000);
+
+// ── MOBILE MENU ──
+function openMobile() { document.getElementById('mobile-menu').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeMobile() { document.getElementById('mobile-menu').classList.remove('open'); document.body.style.overflow=''; }
+
+// ── SCROLL REVEAL ──
+function initReveal() {
+  const els = document.querySelectorAll('#page-' + currentPage + ' .reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  els.forEach(el => { el.classList.remove('visible'); obs.observe(el); });
+}
+initReveal();
+</script>
+</body>
+</html>
